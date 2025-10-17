@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyMate | AI-Powered PDF Q&A</title>
+  <style>
+    /* ====== Basic Reset ====== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0072ff, #00c6ff);
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    /* ====== Heading Animation ====== */
+    h1 {
+      font-size: 3rem;
+      letter-spacing: 2px;
+      background: linear-gradient(90deg, #fff, #ffeb3b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #fff; }
+      to { text-shadow: 0 0 25px #ffeb3b; }
+    }
+
+    /* ====== Subheading ====== */
+    p {
+      font-size: 1.2rem;
+      margin-top: 10px;
+      color: #e3f2fd;
+      max-width: 600px;
+    }
+
+    /* ====== Button Styling ====== */
+    .btn {
+      margin-top: 25px;
+      padding: 12px 25px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 25px;
+      background-color: #ffeb3b;
+      color: #000;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(255, 255, 255, 0.2);
+    }
+
+    .btn:hover {
+      transform: scale(1.1);
+      background-color: #fff;
+    }
+
+    /* ====== Upload Section ====== */
+    .upload-box {
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 2px dashed #fff;
+      border-radius: 15px;
+      padding: 30px;
+      margin-top: 40px;
+      width: 80%;
+      max-width: 500px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .upload-box:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    /* ====== Footer ====== */
+    footer {
+      position: absolute;
+      bottom: 20px;
+      font-size: 0.9rem;
+      color: #bbdefb;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>StudyMate</h1>
+  <p>Your AI-powered companion for learning — upload your PDFs and get instant answers to your questions.</p>
+
+  <div class="upload-box" onclick="document.getElementById('pdfUpload').click()">
+    <p>📂 Click or Drop your PDF here</p>
+    <input type="file" id="pdfUpload" accept=".pdf" onchange="showFileName(event)">
+  </div>
+
+  <button class="btn" onclick="startQnA()">Start Q&A Session</button>
+
+  <footer>© 2025 StudyMate | Empowering Students with AI</footer>
+
+  <script>
+    function showFileName(event) {
+      const file = event.target.files[0];
+      if (file) {
+        alert(`File "${file.name}" uploaded successfully!`);
+      }
+    }
+
+    function startQnA() {
+      alert("AI Q&A system launching soon... Stay tuned!");
+    }
+  </script>
+</body>
+</html>
